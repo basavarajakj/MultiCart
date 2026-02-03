@@ -94,6 +94,20 @@ const userSchema = new mongoose.Schema<IUser>(
         },
       },
     ],
+
+    // Cart for user cart added product 
+    cart: [
+      {
+        product: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'Product',
+        },
+        quantity: {
+          type: Number,
+          default: 1,
+        },
+      },
+    ],
   },
   { timestamps: true } // Automatically manages createdAt & updatedAt
 );
